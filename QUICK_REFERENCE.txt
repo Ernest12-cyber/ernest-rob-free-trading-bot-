@@ -1,0 +1,570 @@
+# Elirox MT5 - Quick Reference Card
+
+Print this card and keep it handy while trading!
+
+---
+
+## 🎯 QUICK START (15 Minutes)
+
+### Step 1: Get Credentials (Ernest Rob App)
+```
+Settings > API > Generate Token
+Copy: __________________________
+Account ID: _____________________
+```
+
+### Step 2: Install EA
+```
+C:\Users\YourName\AppData\Roaming\MetaQuotes\
+Terminal5\MQL5\Experts\
+→ Paste ErnestRobMT5_TradingBot.mq5
+```
+
+### Step 3: Configure
+```
+Open Chart > Drag EA from Navigator
+Fill:
+- ApiToken: [your token]
+- AccountID: [your ID]
+- AutoTradeMode: FALSE (test first!)
+- LotSize: 0.1
+- TakeProfitPips: 100
+- StopLossPips: 50
+```
+
+### Step 4: Test (5 days)
+```
+Watch Journal for BUY/SELL signals
+Verify signals make sense
+Check for API errors
+No real trades yet!
+```
+
+### Step 5: Enable (After 5 days)
+```
+AutoTradeMode = TRUE
+On DEMO account first!
+Run 1-2 weeks before LIVE
+```
+
+---
+
+## 📊 SIGNAL REFERENCE
+
+### BUY Signal When:
+```
+✓ RSI < 30 (oversold)
+✓ MACD > Signal line
+→ Entry at ASK
+→ TP: ASK + 100 pips
+→ SL: ASK - 50 pips
+```
+
+### SELL Signal When:
+```
+✓ RSI > 70 (overbought)
+✓ MACD < Signal line
+→ Entry at BID
+→ TP: BID - 100 pips
+→ SL: BID + 50 pips
+```
+
+### NO Signal When:
+```
+✗ 30 < RSI < 70 (neutral)
+✗ MACD ≠ Signal (no confirmation)
+→ Wait for more extreme conditions
+```
+
+---
+
+## ⚙️ SETTINGS CHEAT SHEET
+
+```
+MUST SET:
+ApiToken = "____________"
+AccountID = ______
+
+TRADING DEFAULTS:
+LotSize = 0.1            (adjust as needed)
+TakeProfitPips = 100     (profit per trade)
+StopLossPips = 50        (loss per trade)
+MaxOpenPositions = 5     (max simultaneous)
+
+INDICATORS:
+RSIOverbought = 70       (sell when above)
+RSIOversold = 30         (buy when below)
+AnalysisTimeframe = M15  (analysis period)
+UseMACD = TRUE           (use confirmation)
+
+RISK MANAGEMENT:
+UseTrailingStop = TRUE   (move stops in profits)
+TrailingStopPips = 20    (follow distance)
+AutoTradeMode = FALSE    (disable auto while testing)
+```
+
+---
+
+## 🚨 TROUBLESHOOTING QUICK FIX
+
+### Red X on Chart
+```
+→ Tools > Options > Expert Advisors > Enable
+→ Add https://api.elirox.com to WebRequest
+→ Restart MT5
+```
+
+### No Signals Appearing
+```
+→ Check Journal for error messages
+→ Verify ApiToken is correct
+→ Ensure internet connection active
+→ Check if RSI is neutral (30-70 range)
+```
+
+### Trades Not Executing
+```
+→ AutoTradeMode must = TRUE
+→ Check AccountID is correct
+→ Verify API token still valid
+→ Ensure account has funds
+```
+
+### API Timeout
+```
+→ Check internet connection
+→ Verify Elirox servers up (status.elirox.com)
+→ Check firewall/antivirus
+→ Increase request timeout
+```
+
+### Losing Streak
+```
+→ STOP EA immediately
+→ Analyze last 10 trades
+→ Check for issues:
+   - Slippage?
+   - Drawdown > 10%?
+   - Win rate < 35%?
+→ Adjust parameters:
+   - Increase StopLoss
+   - Reduce TakeProfitPips
+   - Lower LotSize
+→ Test on demo before resuming
+```
+
+---
+
+## 📈 DAILY CHECKLIST
+
+### Morning (5 min)
+```
+☐ EA running? (no red X)
+☐ No errors in Journal?
+☐ Account balance showing?
+☐ Internet connected?
+☐ Symbols showing prices?
+```
+
+### Hourly (2 min)
+```
+☐ EA still running?
+☐ Any new signals?
+☐ Positions reasonable?
+☐ Margin level > 200%?
+```
+
+### End of Day (5 min)
+```
+☐ Review opened trades
+☐ Note any issues
+☐ Check P&L
+☐ Verify stops in place
+☐ Log metrics
+```
+
+---
+
+## 🎯 RISK CALCULATION
+
+**Risk Per Trade = Lot Size × StopLoss × 10**
+
+```
+Example 1:
+LotSize = 0.1, StopLoss = 50 pips
+Risk = 0.1 × 50 × 10 = 50 USD
+
+Example 2:
+LotSize = 0.05, StopLoss = 50 pips
+Risk = 0.05 × 50 × 10 = 25 USD
+
+Safe Position Size = Account / (10 × Risk)
+
+Account = 5000 USD, Max Risk per trade = 50 USD
+LotSize = 5000 / (10 × 50) = 0.1 ✓ OK
+```
+
+---
+
+## 🔴 STOP CONDITIONS
+
+**DISABLE EA IMMEDIATELY IF:**
+
+```
+[ ] Margin Level < 100%
+[ ] API returns 401 error (bad token)
+[ ] 3+ consecutive losses
+[ ] Equity drops > 5% in one day
+[ ] Broker disconnected
+[ ] Unusual spread (> 10 pips)
+[ ] EA produces error
+[ ] Uncertain of anything happening
+```
+
+Action: Stop EA → Fix Issue → Resume Testing
+
+---
+
+## 📊 PERFORMANCE TARGETS
+
+```
+Monthly:
+Win Rate: 45%+ 
+Profit Factor: 1.5+
+Monthly Return: 5-15%
+
+Annual:
+Return: 60-180%
+Max Drawdown: <10%
+Sharpe Ratio: >1.0
+
+Be suspicious if:
+Win rate > 90% (too good)
+Losses > profits (bad strategy)
+Drawdown > 20% (too risky)
+```
+
+---
+
+## 🔗 IMPORTANT LINKS
+
+```
+Elirox Dashboard: https://app.elirox.com
+API Docs: https://docs.elirox.com/api
+Support: support@elirox.com
+Status Page: https://status.elirox.com
+
+MT5 Docs: https://www.metatrader5.com
+MQL5 Ref: https://www.mql5.com/en/docs
+Community: https://www.mql5.com/forum
+```
+
+---
+
+## 💾 BACKUP CHECKLIST
+
+**Save These Securely:**
+
+```
+☐ API Token (write down)
+☐ Account ID (note separately)
+☐ MT5 Settings (File > Export)
+☐ EA Configuration (screenshot)
+☐ Trading Journal (daily backup)
+☐ Performance Reports (monthly)
+```
+
+**Backup Location:** ___________________
+
+---
+
+## 📞 ASKING FOR HELP
+
+**Before contacting support, provide:**
+
+```
+[ ] EA version
+[ ] MT5 version (Help > About)
+[ ] Error message (copy from Journal)
+[ ] Steps to reproduce issue
+[ ] Screenshot of problem
+[ ] Account type (demo/live)
+[ ] Broker name
+[ ] Your DETAILED description
+```
+
+---
+
+## ⏱️ TIME-BASED DECISIONS
+
+```
+If Running 1 Day:
+→ Just check it loads/runs
+→ No judgment yet
+
+If Running 1 Week:
+→ Check for crash/errors
+→ Verify basic functions
+
+If Running 1 Month:
+→ Now you can evaluate
+→ Check win rate, P&L
+→ Consider adjustments
+
+If Running 3 Months:
+→ Real performance data
+→ Decide on live trading
+→ Make major changes
+```
+
+---
+
+## 🎲 POSITION SIZING DECISION TREE
+
+```
+Start Here: Account Size = $______
+
+Is Account < $1000?
+→ YES: Use 0.01 lot (micro lot)
+→ NO: Continue
+
+Is Account < $5000?
+→ YES: Use 0.05 lot
+→ NO: Continue
+
+Is Account < $10,000?
+→ YES: Use 0.1 lot
+→ NO: Continue
+
+Is Account > $10,000?
+→ YES: Use 0.1-0.5 lot (max 5% per trade)
+```
+
+---
+
+## 📋 WEEKLY PERFORMANCE REPORT
+
+```
+Week of: ___________________
+
+Trades Placed: ____
+Trades Won: ____ (___%)
+Trades Lost: ____ (___%)
+
+Gross Profit: $________
+Gross Loss: $________
+Net Profit: $________
+
+Best Trade: $________
+Worst Trade: -$________
+Largest Drawdown: ____%
+
+Issues Encountered:
+_______________________
+_______________________
+
+Adjustments Made:
+_______________________
+_______________________
+
+Next Week Goals:
+_______________________
+_______________________
+
+Status: ☐ On Track ☐ Needs Improvement ☐ Critical
+```
+
+---
+
+## 🎯 PARAMETER ADJUSTMENT GUIDE
+
+```
+WANT FEWER BUT BETTER TRADES?
+→ Increase RSIOverbought = 75
+→ Decrease RSIOversold = 25
+→ Require MACD = TRUE
+
+WANT MORE TRADES?
+→ Decrease RSIOverbought = 65
+→ Increase RSIOversold = 35
+→ Accept weaker signals
+
+WINNING LESS THAN 40%?
+→ Increase StopLoss (more room)
+→ Decrease TakeProfitPips (quicker exit)
+→ Reduce LotSize
+→ Test different timeframe (H1 vs M15)
+
+GETTING STOPPED OUT EARLY?
+→ Increase StopLoss = 75
+→ Reduce LotSize = 0.05
+→ Use wider spreads in analysis
+
+SLIPPAGE PROBLEMS?
+→ Increase TakeProfitPips
+→ Use limit orders (requires EA edit)
+→ Trade major pairs only
+```
+
+---
+
+## 🌙 23-HOUR MONITORING RULE
+
+```
+Set reminder every 23 hours
+Check: ☐ EA Running? ☐ Errors? ☐ Positions OK?
+Don't check more than hourly (reduces emotional trades)
+Don't check less than daily (could miss major issues)
+After troubleshooting, ask: "Is it fixed? Still broken?"
+Reset timer after each check
+```
+
+---
+
+## 🎓 TRADING JOURNAL ENTRY
+
+```
+Date: __________  Time: __________
+Trade #: _____
+
+SIGNAL:
+What generated the signal?
+RSI: ___  MACD: ___  Signal/Line: ___
+
+TRADE:
+Symbol: ___  Entry: ___  Lot: ___
+TP: ___  SL: ___
+
+RESULT:
+Status: ☐ Won ☐ Lost ☐ Partial ☐ Pending
+Profit/Loss: $________
+What worked? _____________________
+What could improve? _______________
+```
+
+---
+
+## ✅ GO-LIVE CHECKLIST
+
+Before enabling AutoTradeMode on REAL account:
+
+```
+TESTING COMPLETE:
+☐ Ran in manual mode 5+ days
+☐ Verified 20+ valid signals
+☐ No API errors
+☐ Ran on demo 2+ weeks
+☐ Demo win rate > 40%
+☐ Demo trades closed properly
+☐ Margin never below 200%
+☐ Familiar with all settings
+☐ Read SETUP_GUIDE completely
+
+ACCOUNTS READY:
+☐ Broker account connected
+☐ Sufficient starting capital ($5K+)
+☐ Demo account ready (if needed)
+☐ Real account ready (if confident)
+
+PROCEDURES READY:
+☐ Daily monitoring routine established
+☐ Emergency stop plan in place
+☐ Help resources documented
+☐ Backup systems ready
+
+RISK MANAGED:
+☐ Lot size appropriate
+☐ Max positions set
+☐ Stop losses understood
+☐ Accept potential losses
+
+ALL CHECKED?
+→ Ready to go live!
+→ Start with DEMO first!
+→ Scale gradually!
+→ Monitor actively!
+```
+
+---
+
+## 🚀 GO/NO-GO DECISION
+
+```
+BEFORE TRADING:
+
+1. API works?          [ ] YES [ ] NO → STOP
+2. Signals appear?     [ ] YES [ ] NO → DEBUG
+3. Tested 1 week?      [ ] YES [ ] NO → WAIT
+4. Win rate > 40%?     [ ] YES [ ] NO → ADJUST
+5. Understand risk?    [ ] YES [ ] NO → LEARN
+6. Ready to lose?      [ ] YES [ ] NO → MORE PRACTICE
+7. Backup plan ready?  [ ] YES [ ] NO → PREPARE
+
+ALL YES?
+→ You're ready!
+→ Start with DEMO!
+→ Monitor closely!
+→ Scale carefully!
+```
+
+---
+
+## 📞 SUPPORT PRIORITY
+
+**CRITICAL (Contact immediately):**
+```
+- API returns 401/403
+- Margin call pending
+- EA crashes
+- Broker disconnected
+```
+
+**HIGH (Within 1 hour):**
+```
+- No signals appearing
+- Consistent losing streak
+- Unusual behavior
+- Missing trades
+```
+
+**MEDIUM (Within 24 hours):**
+```
+- Parameter adjustment advice
+- Performance questions
+- Optimization help
+- Feature requests
+```
+
+**LOW (When convenient):**
+```
+- General learning
+- Strategy discussion
+- Tips and tricks
+- Enhancement ideas
+```
+
+---
+
+## 🏁 REMEMBER
+
+```
+✓ Test thoroughly before live
+✓ Start small, scale gradually
+✓ Monitor actively daily
+✓ Follow your rules strictly
+✓ Keep detailed records
+✓ Accept losses gracefully
+✓ Adjust parameters carefully
+✓ Stay disciplined always
+✓ Never overtrade
+✓ Know when to stop
+
+Good luck! 📈
+```
+
+---
+
+**Print this card! Keep it at your desk! Follow it religiously!**
+
+Last Updated: April 10, 2024
+Version: 1.0
